@@ -1,3 +1,5 @@
+from validacoes import (validacao_cidade, validacao_km)
+
 class Grafo:
     def __init__(self):
         self.cidades = []
@@ -103,11 +105,15 @@ if __name__ == "__main__":
             print("\nCADASTRO DE CIDADE:")
             while flag_cidade:
                 nome_cidade = input("\nDigite o nome da cidade: ").strip().upper()
-                grafo.cadastra_cidade(Vertice(nome_cidade))
-                selecao_cidade = input(f"Deseja cadastrar outra cidade? (S/N): ").strip().upper()
-                if selecao_cidade == "N":
+                if validacao_cidade(nome_cidade):
+                    grafo.cadastra_cidade(Vertice(nome_cidade))
+                    selecao_cidade = input(f"Deseja cadastrar outra cidade? (S/N): ").strip().upper()
+                    if selecao_cidade == "N":
+                        flag_cidade = False
+                else:
+                    print("\nCadastro de cidade cancelado devido ao nome inválido.")
                     flag_cidade = False
-        
+
         if menu == "2":
             flag_conexao = True
             print("----------------------------------------------------------------")
@@ -117,12 +123,16 @@ if __name__ == "__main__":
                 cidade1 = input("\nDigite o nome da primeira cidade: ").strip().upper()
                 cidade2 = input("Digite o nome da segunda cidade: ").strip().upper()
                 distancia = input("Digite a distância em Km entre as cidades: ")
-                grafo.cadastra_conexao(Aresta(cidade1, cidade2, distancia))
-                selecao_conexao = input(f"Deseja cadastrar outra " 
+                if validacao_km(distancia):
+                    grafo.cadastra_conexao(Aresta(cidade1, cidade2, distancia))
+                    selecao_conexao = input(f"Deseja cadastrar outra " 
                                         "conexão? (S/N): ").strip().upper()
-                if selecao_conexao == "N":
+                    if selecao_conexao == "N":
+                        flag_conexao = False
+                else:
+                    print("\nCadastro de conexão cancelado devido a distância inválida.")
                     flag_conexao = False
-
+                
         if menu == "3":
             print("----------------------------------------------------------------")
             grafo.info_cidades()
