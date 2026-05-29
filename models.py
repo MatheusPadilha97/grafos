@@ -1,4 +1,4 @@
-from validacoes import validacao_conexao
+from validacoes import (validacao_conexao, valida_duplicidade)
 
 class Grafo:
     def __init__(self):
@@ -14,33 +14,33 @@ class Grafo:
             print(f"- {cidade.nomeCidade}")
 
     def info_conexoes(self):
-        print("\nCONEXÕES:")
-        conexoes_ordenadas = sorted(self.conexoes, 
-                                     key=lambda x: 
-                                     x.distancia)
-        for conexao in conexoes_ordenadas:
-            print(f"- {conexao.cidade1} <-> "
-                  f"{conexao.cidade2} | "
-                  f"Distância: {conexao.distancia}Km")
+        if len(self.conexoes) == 0:
+            print("\nNão há conexões cadastradas.")
+        else:
+            print("\nCONEXÕES:")
+            conexoes_ordenadas = sorted(self.conexoes, 
+                                        key=lambda x: 
+                                        x.distancia)
+            for conexao in conexoes_ordenadas:
+                print(f"- {conexao.cidade1} <-> "
+                    f"{conexao.cidade2} | "
+                    f"Distância: {conexao.distancia}Km")
             
     def cadastra_cidade(self, cidade):
-        flag_cadastro = True
-        count_cidade_cadastrada = 0
-        for cidade_existente in self.cidades:
-            if cidade_existente.nomeCidade == cidade.nomeCidade:
-                print(f"\nValor inválido. A cidade de {cidade.nomeCidade} "
-                      "já está cadastrada.")
-                count_cidade_cadastrada += 1
-        if count_cidade_cadastrada == 0:
+        flag_cidade_cadastrada = valida_duplicidade(self.cidades, cidade)
+        if not flag_cidade_cadastrada:
             self.cidades.append(cidade)
+            print(f"\nCidade {cidade.nomeCidade} cadastrada com sucesso!\n")
+        else:
+            print(f"\nA cidade de {cidade.nomeCidade} "
+                  "já está cadastrada.")
+            
 
     def cadastra_conexao(self, conexao):
         valida_conexao = validacao_conexao(self.cidades, 
                                            self.conexoes, conexao)
         if valida_conexao:
             self.conexoes.append(conexao)
-            print(f"\nConexão entre {conexao.cidade1} e {conexao.cidade2} "
-                  "cadastrada com sucesso!\n")
             for cidade in self.cidades:
                 if cidade.nomeCidade == conexao.cidade1: 
                     cidade.conexoes.append(conexao)
@@ -69,19 +69,22 @@ class Vertice:
                   f" Distância: {vizinho[1]}km")  
             
     def info_conexoes(self):
-        print(f"\nCONEXÕES DE {self.nomeCidade}:")
-        conexoes_ordenadas = sorted(self.conexoes, 
-                                     key=lambda x: 
-                                     x.distancia)
-        for conexao in conexoes_ordenadas:
-            if ((conexao.cidade1 != self.nomeCidade) and
-                 (conexao.cidade2 == self.nomeCidade)):
-                 print(f"- Cidade: {conexao.cidade1} | " 
-                  f" Distância: {conexao.distancia}km")
-            elif ((conexao.cidade2 != self.nomeCidade) and
-                  (conexao.cidade1 == self.nomeCidade)):
-                print(f"- Cidade: {conexao.cidade2} | " 
+        if len(self.conexoes) == 0:
+            print(f"\nA cidade {self.nomeCidade} não possui conexões cadastradas.")
+        else:
+            print(f"\nCONEXÕES DE {self.nomeCidade}:")
+            conexoes_ordenadas = sorted(self.conexoes, 
+                                        key=lambda x: 
+                                        x.distancia)
+            for conexao in conexoes_ordenadas:
+                if ((conexao.cidade1 != self.nomeCidade) and
+                    (conexao.cidade2 == self.nomeCidade)):
+                    print(f"- Cidade: {conexao.cidade1} | " 
                     f" Distância: {conexao.distancia}km")
+                elif ((conexao.cidade2 != self.nomeCidade) and
+                    (conexao.cidade1 == self.nomeCidade)):
+                    print(f"- Cidade: {conexao.cidade2} | " 
+                        f" Distância: {conexao.distancia}km")
         
     def info_vertice(self):
         print(f"\nCIDADE: {self.nomeCidade}")

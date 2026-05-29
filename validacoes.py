@@ -34,27 +34,28 @@ def valida_cidade_existente(lista_cidades, cidade):
     if count_cidade_cadastrada > 0:
         return True 
     else:
-        print(f"\nA cidade {cidade} não está cadastrada, "
-              "cadastre-a selecionando a opção 1 no menu principal.")
         return False
     
-
 def validacao_conexao(lista_cidades, lista_conexoes, conexao):
     flag_conexao = False
     valida_cidade1 = valida_cidade_existente(lista_cidades, conexao.cidade1)
     valida_cidade2 = valida_cidade_existente(lista_cidades, conexao.cidade2)
     
     if valida_cidade1 and valida_cidade2:
-        count_conexao_existente = 0
         for conexao_existente in lista_conexoes:
                 if ((conexao_existente.cidade1 == conexao.cidade1 and 
                     conexao_existente.cidade2 == conexao.cidade2) or 
                     (conexao_existente.cidade1 == conexao.cidade2 and 
                     conexao_existente.cidade2 == conexao.cidade1)):
-                    print(f"\nValor inválido. A conexão entre {conexao.cidade1} e "
-                        f"{conexao.cidade2} já está cadastrada.\n")
-                    count_conexao_existente += 1
-        if count_conexao_existente == 0:
-            flag_conexao = True
-        return flag_conexao
+                    # print(f"\nValor inválido. A conexão entre {conexao.cidade1} e "
+                    #     f"{conexao.cidade2} já está cadastrada.\n")
+                    return False
+        flag_conexao = True
+    return flag_conexao
+    
+def valida_duplicidade(lista_cidades, cidade):
+    for cidade_existente in lista_cidades:
+        if cidade_existente.nomeCidade == cidade.nomeCidade:
+            return True
+    return False
     

@@ -1,7 +1,7 @@
 from models import (Grafo, Vertice, Aresta)
 from persistencia import (upload_dados_grafo, download_dados_grafo)
-from validacoes import (validacao_nome_cidade, validacao_conexao, 
-                        validacao_km, validacao_menu, valida_cidade_existente)
+from validacoes import (validacao_conexao, validacao_nome_cidade, validacao_km, 
+                        validacao_menu, valida_cidade_existente)
 
 # class Grafo:
 #     def __init__(self):
@@ -129,10 +129,9 @@ if __name__ == "__main__":
             print("\nCADASTRO DE CIDADE:")
             while flag_cidade:
                 nome_cidade = input("\nDigite o nome da cidade: ").strip().upper()
-                valida_cidade = validacao_nome_cidade(nome_cidade)
-                if valida_cidade:
+                valida_nome_cidade = validacao_nome_cidade(nome_cidade)
+                if valida_nome_cidade:
                     grafo.cadastra_cidade(Vertice(nome_cidade))
-                    print(f"\nCidade {nome_cidade} cadastrada com sucesso!\n")
                     selecao_cidade = input(f"Deseja cadastrar outra " 
                                            "cidade? (S/N): ").strip().upper()
                     if selecao_cidade in ["S", "N"]:
@@ -158,6 +157,14 @@ if __name__ == "__main__":
                 distancia = input("Digite a distância em Km entre as cidades: ")
                 if validacao_km(distancia):
                     grafo.cadastra_conexao(Aresta(cidade1, cidade2, distancia))
+                    valida_conexao = validacao_conexao(grafo.cidades, grafo.conexoes, 
+                                              Aresta(cidade1, cidade2, distancia))
+                    if valida_conexao:
+                        print(f"\nConexão entre {cidade1} e {cidade2} "
+                                "cadastrada com sucesso!\n")
+                    else:
+                        print(f"\nValor inválido. A conexão entre {cidade1} e "
+                                f"{cidade2} já está cadastrada.\n")
                     selecao_conexao = input(f"Deseja cadastrar outra " 
                                         "conexão? (S/N): ").strip().upper()
                     if selecao_conexao in ["S", "N"]:
@@ -194,6 +201,9 @@ if __name__ == "__main__":
                         for cidade in grafo.cidades:
                             if cidade.nomeCidade == cidade_especifica:
                                 cidade.info_conexoes()
+                    else:
+                        print(f"\nA cidade {cidade_especifica} não está cadastrada, "
+                                "cadastre-a selecionando a opção 1 no menu principal.")
             else:
                 print("\nOpção inválida. Por favor, escolha uma opção válida.")
 
@@ -209,6 +219,9 @@ if __name__ == "__main__":
                 for cidade in grafo.cidades:
                     if cidade.nomeCidade == cidade_vizinha:
                         cidade.info_vizinhos()
+            else:
+                print(f"\nA cidade {cidade_vizinha} não está cadastrada, "
+                        "cadastre-a selecionando a opção 1 no menu principal.")
 
         if flag_menu and menu == "6":
             upload_dados_grafo(grafo)
