@@ -3,7 +3,8 @@ def validacao_nome_cidade(cidade):
     if len(cidade) > 0 and all(palavra.isalpha() for palavra in nome_cidade_frag):
         return True
     else:
-        print("\nValor inválido. O nome da cidade deve conter apenas letras e não pode ser vazio.")
+        print("\nValor inválido. O nome da cidade deve conter" 
+                " apenas letras e não pode ser vazio.")
         return False
 
 
@@ -38,8 +39,10 @@ def valida_cidade_existente(lista_cidades, cidade):
     
 def validacao_conexao(lista_cidades, lista_conexoes, conexao):
     flag_conexao = False
-    valida_cidade1 = valida_cidade_existente(lista_cidades, conexao.cidade1)
-    valida_cidade2 = valida_cidade_existente(lista_cidades, conexao.cidade2)
+    valida_cidade1 = valida_cidade_existente(lista_cidades, 
+                                             conexao.cidade1)
+    valida_cidade2 = valida_cidade_existente(lista_cidades, 
+                                             conexao.cidade2)
     
     if valida_cidade1 and valida_cidade2:
         for conexao_existente in lista_conexoes:
@@ -47,8 +50,6 @@ def validacao_conexao(lista_cidades, lista_conexoes, conexao):
                     conexao_existente.cidade2 == conexao.cidade2) or 
                     (conexao_existente.cidade1 == conexao.cidade2 and 
                     conexao_existente.cidade2 == conexao.cidade1)):
-                    # print(f"\nValor inválido. A conexão entre {conexao.cidade1} e "
-                    #     f"{conexao.cidade2} já está cadastrada.\n")
                     return False
         flag_conexao = True
     return flag_conexao
