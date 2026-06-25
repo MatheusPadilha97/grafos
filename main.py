@@ -57,15 +57,15 @@ if __name__ == "__main__":
                 cidade2 = input("Digite o nome da segunda cidade: ").strip().upper()
                 distancia = input("Digite a distância em Km entre as cidades: ")
                 if validacao_km(distancia):
-                    grafo.cadastra_conexao(Aresta(cidade1, cidade2, distancia))
                     valida_conexao = validacao_conexao(grafo.cidades, grafo.conexoes, 
                                               Aresta(cidade1, cidade2, distancia))
                     if valida_conexao:
+                        grafo.cadastra_conexao(Aresta(cidade1, cidade2, distancia))
                         print(f"\nConexão entre {cidade1} e {cidade2} "
                                 "cadastrada com sucesso!\n")
                     else:
-                        print(f"\nValor inválido. A conexão entre {cidade1} e "
-                                f"{cidade2} já está cadastrada.\n")
+                        print(f"\nErro. Verifique se ambas as cidades já foram cadastradas, "
+                              f"ou se a conexão entre {cidade1} e {cidade2} já existe.\n")
                     selecao_conexao = input(f"Deseja cadastrar outra " 
                                         "conexão? (S/N): ").strip().upper()
                     if selecao_conexao in ["S", "N"]:
